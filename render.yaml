@@ -1,0 +1,17 @@
+# Render free web service for the WeChat bridge.
+# Deploy: push this folder to GitHub, then Render > New Web Service > connect the repo.
+# No build step needed (stdlib only). Set the env vars in Render, never in this file.
+services:
+  - type: web
+    name: wechat-bridge
+    env: python
+    plan: free
+    buildCommand: "true"
+    startCommand: python3 server.py
+    envVars:
+      - key: WECHAT_TOKEN
+        sync: false
+      - key: WECHAT_ALLOWED_OPENIDS
+        sync: false
+      - key: HOST
+        value: 0.0.0.0
